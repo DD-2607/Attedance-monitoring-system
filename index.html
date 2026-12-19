@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elysium Academy Attendance System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 25px 15px;
+            color: #222;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b70;
+            font-size: clamp(25px, 4vw, 34px);
+            margin: 15px 0 25px;
+        }
+
+        h2 {
+            font-size: clamp(20px, 3vw, 26px);
+            color: #263b70;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            margin: 25px auto;
+            background: white;
+            padding: clamp(18px, 4vw, 35px);
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            padding: 13px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #263b70;
+            box-shadow: 0 0 4px rgba(38,59,112,0.2);
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px;
+            min-height: 44px;
+            max-width: 100%;
+            touch-action: manipulation;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .blue {
+            background: #263b70;
+        }
+
+        .green {
+            background: #198754;
+        }
+
+        .red {
+            background: #dc3545;
+        }
+
+        .gray {
+            background: #6c757d;
+        }
+
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .home-buttons button {
+            width: 220px;
+            max-width: 100%;
+            margin: 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .timer {
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: bold;
+            text-align: center;
+            color: #198754;
+            margin: 30px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reward-message {
+            text-align: center;
+            font-size: clamp(16px, 3vw, 21px);
+            font-weight: bold;
+            color: #d49b00;
+            margin: 25px 0;
+            min-height: 28px;
+            overflow-wrap: anywhere;
+        }
+
+        .student-details {
+            background: #f2f5fa;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .timer-box {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .timer-box button {
+            min-width: 120px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 10px;
+            text-align: center;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        th {
+            background: #263b70;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f5fa;
+        }
+
+        .top-button {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 15px 12px;
+            }
+
+            .container {
+                margin: 18px auto;
+                padding: 22px;
+            }
+
+            .home-buttons {
+                gap: 10px;
+            }
+
+            .home-buttons button {
+                width: 45%;
+            }
+
+            .timer {
+                margin: 25px 0;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                margin: 15px 0;
+            }
+
+            .container {
+                padding: 18px 14px;
+                margin: 15px auto;
+                border-radius: 9px;
+            }
+
+            .home-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .home-buttons button {
+                width: 100%;
+                margin: 0;
+            }
+
+            input, select {
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            button {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .student-details {
+                padding: 14px;
+                font-size: 14px;
+                line-height: 2.2;
+            }
+
+            .timer-box {
+                padding: 15px 5px;
+            }
+
+            .timer {
+                font-size: 34px;
+                margin: 25px 0;
+            }
+
+            .reward-message {
+                font-size: 16px;
+                margin: 20px 0;
+            }
+
+            .timer-box button {
+                width: 100%;
+                max-width: 220px;
+            }
+
+            .table-container {
+                margin-top: 15px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+
+        @media screen and (max-width: 350px) {
+            .container {
+                padding: 14px 10px;
+            }
+
+            .timer {
+                font-size: 28px;
+            }
+
+            .student-details {
+                font-size: 13px;
+            }
+
+            button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Elysium Academy</h1>
+
+<!-- HOME PAGE -->
+
+<div class="container" id="homePage">
+
+    <h2 style="text-align:center;">
+        Attendance Management System
+    </h2>
+
+    <div class="home-buttons">
+
+        <button class="blue" onclick="showStudentLogin()">
+            Student Login
+        </button>
+
+        <button class="green" onclick="showManagementLogin()">
+            Management Login
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- STUDENT LOGIN PAGE -->
+
+<div class="container hidden" id="studentPage">
+
+    <h2>Student Login</h2>
+
+    <label>Student Name</label>
+    <input type="text" id="studentname"
+           placeholder="Enter student name">
+
+    <label>Student ID</label>
+    <input type="text" id="studentid"
+           placeholder="Enter student ID">
+
+    <label>Trainer Name</label>
+
+    <select id="trainer">
+        <option value="">Select Trainer</option>
+        <option>Vijay</option>
+        <option>Selvi</option>
+        <option>Malar</option>
+        <option>Meena</option>
+        <option>Pugazh</option>
+        <option>Gokul</option>
+        <option>Princy</option>
+        <option>Reka</option>
+        <option>Dhanya</option>
+    </select>
+
+    <div style="text-align:center;">
+
+        <button class="blue" id="startButton"
+                onclick="checkStudentAndStart()">
+            Start Attendance
+        </button>
+
+        <button class="gray" onclick="goHome()">
+            Back
+        </button>
+
+    </div>
+
+    <div class="message" id="studentMessage"></div>
+
+</div>
+
+
+<!-- TIMER AND REWARD PAGE -->
+
+<div class="container hidden" id="timerPage">
+
+    <h2 style="text-align:center;">
+        Student Attendance
+    </h2>
+
+    <div class="student-details">
+
+        <div>
+            <strong>Student Name:</strong>
+            <span id="displayName"></span>
+        </div>
+
+        <div>
+            <strong>Student ID:</strong>
+            <span id="displayID"></span>
+        </div>
+
+        <div>
+            <strong>Trainer:</strong>
+            <span id="displayTrainer"></span>
+        </div>
+
+    </div>
+
+    <div class="timer-box">
+
+        <h3>Attendance Timer</h3>
+
+        <div class="timer" id="timer">
+            00:00:00
+        </div>
+
+        <div class="reward-message" id="rewardMessage"></div>
+
+        <button class="red"
+                id="offButton"
+                onclick="studentLogout()">
+            OFF
+        </button>
+
+    </div>
+
+    <div class="message" id="timerMessage"></div>
+
+</div>
+
+
+<!-- MANAGEMENT LOGIN PAGE -->
+
+<div class="container hidden" id="managementLoginPage">
+
+    <h2>Management Login</h2>
+
+    <label>Username</label>
+    <input type="text" id="managementUsername"
+           placeholder="Enter username">
+
+    <label>Password</label>
+    <input type="password" id="managementPassword"
+           placeholder="Enter password">
+
+    <div style="text-align:center;">
+
+        <button class="green" onclick="managementLogin()">
+            Login
+        </button>
+
+        <button class="gray" onclick="goHome()">
+            Back
+        </button>
+
+    </div>
+
+    <div class="message" id="managementMessage"></div>
+
+</div>
+
+
+<!-- MANAGEMENT DASHBOARD -->
+
+<div class="container hidden" id="managementPage">
+
+    <h2>Attendance Records</h2>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by student name or ID"
+        oninput="searchRecords()"
+    >
+
+    <div style="text-align:center;">
+
+        <button class="blue" onclick="loadAttendance()">
+            Refresh Records
+        </button>
+
+        <button class="gray" onclick="goHome()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Student ID</th>
+                    <th>Trainer</th>
+                    <th>Entry Time</th>
+                    <th>Exit Time</th>
+                    <th>Duration</th>
+                    <th>Date</th>
+                    <th>Reward Points</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="message" id="recordMessage"></div>
+
+</div>
+
+
+<script>
+
+// FIREBASE URL
+
+const FIREBASE_URL =
+"https://myproject-b084b-default-rtdb.firebaseio.com";
+
+
+// STUDENT DATABASE
+
+const STUDENT_APIS = [
+    FIREBASE_URL + "/student.json",
+    FIREBASE_URL + "/students.json"
+];
+
+
+// ATTENDANCE DATABASE
+
+const ATTENDANCE_API =
+FIREBASE_URL + "/attendance";
+
+
+// MANAGEMENT LOGIN
+
+const MANAGEMENT_USERNAME = "elysiumacademy";
+const MANAGEMENT_PASSWORD = "egc1999";
+
+
+// REWARD AND AUTOMATIC LOGOUT SETTINGS
+
+// Every 90 seconds = 10 reward points
+const REWARD_INTERVAL_SECONDS = 90;
+const POINTS_PER_INTERVAL = 10;
+
+// 3 MINUTES = 180 SECONDS
+const AUTO_LOGOUT_TIME = 180;
+
+
+// VARIABLES
+
+let currentAttendanceId = null;
+let timerInterval = null;
+let startTime = null;
+
+let attendanceRecords = [];
+
+let verificationStarted = false;
+let autoLogoutStarted = false;
+let rewardPoints = 0;
+let rewardInProgress = false;
+let logoutInProgress = false;
+
+
+// PAGE NAVIGATION
+
+function hideAllPages() {
+
+    document.getElementById("homePage").classList.add("hidden");
+
+    document.getElementById("studentPage").classList.add("hidden");
+
+    document.getElementById("timerPage").classList.add("hidden");
+
+    document.getElementById("managementLoginPage").classList.add("hidden");
+
+    document.getElementById("managementPage").classList.add("hidden");
+
+}
+
+
+function goHome() {
+
+    hideAllPages();
+
+    document.getElementById("homePage").classList.remove("hidden");
+
+}
+
+
+function showStudentLogin() {
+
+    hideAllPages();
+
+    document.getElementById("studentPage").classList.remove("hidden");
+
+}
+
+
+function showManagementLogin() {
+
+    hideAllPages();
+
+    document.getElementById("managementLoginPage").classList.remove("hidden");
+
+}
+
+
+// SHOW TIMER PAGE
+
+function showTimerPage() {
+
+    hideAllPages();
+
+    document.getElementById("timerPage").classList.remove("hidden");
+
+}
+
+
+// GET REGISTERED STUDENTS
+
+async function getRegisteredStudents() {
+
+    for (let api of STUDENT_APIS) {
+
+        let response = await fetch(api);
+
+        if (!response.ok) {
+            continue;
+        }
+
+        let result = await response.json();
+
+        if (result) {
+            return Object.values(result);
+        }
+
+    }
+
+    return [];
+
+}
+
+
+// START ATTENDANCE
+
+async function checkStudentAndStart() {
+
+    if (currentAttendanceId || verificationStarted) {
+        return;
+    }
+
+    let name = document.getElementById("studentname").value.trim();
+
+    let id = document.getElementById("studentid").value.trim();
+
+    let trainer = document.getElementById("trainer").value;
+
+    let message = document.getElementById("studentMessage");
+
+    let startButton = document.getElementById("startButton");
+
+    if (!name || !id || !trainer) {
+
+        message.innerText =
+            "Enter student name, ID and select trainer.";
+
+        message.style.color = "red";
+
+        return;
+
+    }
+
+    verificationStarted = true;
+
+    startButton.disabled = true;
+
+    message.innerText = "Verifying student details...";
+
+    message.style.color = "#263b70";
+
+    try {
+
+        // GET REGISTERED STUDENTS
+
+        let registeredStudents = await getRegisteredStudents();
+
+
+        // CASE-INSENSITIVE STUDENT VERIFICATION
+
+        let student = registeredStudents.find(s =>
+
+            String(s.studentid || "").trim().toLowerCase()
+                === id.trim().toLowerCase() &&
+
+            String(s.studentname || "").trim().toLowerCase()
+                === name.trim().toLowerCase()
+
+        );
+
+
+        if (!student) {
+
+            message.innerText = "Invalid Student Name or ID!";
+
+            message.style.color = "red";
+
+            verificationStarted = false;
+
+            startButton.disabled = false;
+
+            return;
+
+        }
+
+
+        // RESET VARIABLES
+
+        rewardPoints = 0;
+
+        rewardInProgress = false;
+
+        autoLogoutStarted = false;
+
+        logoutInProgress = false;
+
+
+        // SET ENTRY TIME
+
+        startTime = new Date();
+
+
+        // ATTENDANCE DATA
+
+        let attendanceData = {
+
+            studentname: student.studentname,
+
+            studentid: student.studentid,
+
+            trainer: trainer,
+
+            Entrytime: startTime.toLocaleTimeString(),
+
+            Exittime: null,
+
+            TimeDifference: null,
+
+            Date: startTime.toLocaleDateString(),
+
+            RewardPoints: 0
+
+        };
+
+
+        // SAVE ENTRY TIME IMMEDIATELY
+
+        let attendanceResponse = await fetch(
+            ATTENDANCE_API + ".json",
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(attendanceData)
+
+            }
+        );
+
+
+        if (!attendanceResponse.ok) {
+
+            throw new Error("Attendance could not be saved.");
+
+        }
+
+
+        let attendanceResult = await attendanceResponse.json();
+
+        currentAttendanceId = attendanceResult.name;
+
+
+        if (!currentAttendanceId) {
+
+            throw new Error("Firebase did not return attendance ID.");
+
+        }
+
+
+        // DISPLAY STUDENT DETAILS
+
+        document.getElementById("displayName").innerText =
+            student.studentname;
+
+        document.getElementById("displayID").innerText =
+            student.studentid;
+
+        document.getElementById("displayTrainer").innerText =
+            trainer;
+
+
+        // RESET TIMER AND REWARD DISPLAY
+
+        document.getElementById("timer").innerText = "00:00:00";
+
+        document.getElementById("rewardMessage").innerText = "";
+
+        document.getElementById("timerMessage").innerText = "";
+
+        document.getElementById("offButton").disabled = false;
+
+
+        // OPEN TIMER PAGE AUTOMATICALLY
+
+        showTimerPage();
+
+
+        // START TIMER
+
+        updateTimer();
+
+        timerInterval = setInterval(updateTimer, 1000);
+
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        message.innerText = error.message;
+
+        message.style.color = "red";
+
+        verificationStarted = false;
+
+        currentAttendanceId = null;
+
+        startTime = null;
+
+        startButton.disabled = false;
+
+    }
+
+}
+
+
+// TIMER FUNCTION
+
+function updateTimer() {
+
+    if (!startTime || !currentAttendanceId) {
+        return;
+    }
+
+    let difference = Math.floor(
+        (new Date() - startTime) / 1000
+    );
+
+
+    // DISPLAY TIMER
+
+    let hours = Math.floor(difference / 3600);
+    let minutes = Math.floor((difference % 3600) / 60);
+    let seconds = difference % 60;
+
+    document.getElementById("timer").innerText =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+
+    // CALCULATE REWARD
+
+    let completedIntervals = Math.floor(
+        difference / REWARD_INTERVAL_SECONDS
+    );
+
+    let earnedPoints = completedIntervals * POINTS_PER_INTERVAL;
+
+    if (earnedPoints > rewardPoints && !rewardInProgress) {
+        awardReward(earnedPoints);
+    }
+
+
+    // AUTOMATIC STOP AFTER 3 MINUTES
+
+    if (
+        difference >= AUTO_LOGOUT_TIME &&
+        !autoLogoutStarted
+    ) {
+        autoLogoutStarted = true;
+        studentLogout(true);
+    }
+
+}
+
+
+// SAVE REWARD POINTS TO FIREBASE
+
+async function awardReward(newTotalPoints) {
+
+    if (
+        rewardInProgress ||
+        !currentAttendanceId ||
+        newTotalPoints <= rewardPoints
+    ) {
+        return;
+    }
+
+    rewardInProgress = true;
+
+    let attendanceId = currentAttendanceId;
+
+    let message = document.getElementById("rewardMessage");
+
+    message.innerText = "⭐ Adding your reward points...";
+
+    try {
+
+        let response = await fetch(
+            ATTENDANCE_API + "/" + attendanceId + ".json",
+            {
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    RewardPoints: newTotalPoints
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to save reward points.");
+        }
+
+        rewardPoints = newTotalPoints;
+
+        message.innerText =
+            "⭐ Congratulations! You received " +
+            POINTS_PER_INTERVAL + " points. Total reward: " +
+            rewardPoints + " points!";
+
+        message.style.color = "#d49b00";
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        message.innerText = "Reward error: " + error.message;
+
+        message.style.color = "red";
+
+    }
+    finally {
+
+        rewardInProgress = false;
+
+    }
+}
+
+
+// STUDENT OFF / AUTOMATIC LOGOUT
+
+async function studentLogout(isAutomatic = false) {
+
+    if (!currentAttendanceId || !startTime) {
+
+        if (!isAutomatic) {
+            alert("Attendance has not started.");
+        }
+
+        return;
+
+    }
+
+    if (logoutInProgress) {
+        return;
+    }
+
+    logoutInProgress = true;
+
+    let attendanceId = currentAttendanceId;
+
+    let message = document.getElementById("timerMessage");
+
+
+    // STOP TIMER INTERVAL
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+
+    // WAIT FOR REWARD SAVE
+
+    try {
+
+        while (rewardInProgress) {
+
+            await new Promise(resolve =>
+                setTimeout(resolve, 200)
+            );
+
+        }
+
+
+        // CALCULATE FINAL REWARD POINTS
+
+        let endTime = new Date();
+
+        let totalSeconds = Math.floor(
+            (endTime - startTime) / 1000
+        );
+
+        let finalRewardPoints =
+            Math.floor(totalSeconds / REWARD_INTERVAL_SECONDS)
+            * POINTS_PER_INTERVAL;
+
+
+        // SAVE FINAL REWARD IF NEEDED
+
+        if (finalRewardPoints > rewardPoints) {
+
+            let rewardResponse = await fetch(
+                ATTENDANCE_API + "/" + attendanceId + ".json",
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        RewardPoints: finalRewardPoints
+                    })
+                }
+            );
+
+            if (!rewardResponse.ok) {
+                throw new Error("Unable to save final reward points.");
+            }
+
+            rewardPoints = finalRewardPoints;
+
+        }
+
+
+        // CALCULATE DURATION
+
+        let hours = Math.floor(totalSeconds / 3600);
+
+        let minutes = Math.floor((totalSeconds % 3600) / 60);
+
+        let seconds = totalSeconds % 60;
+
+
+        let duration =
+            hours + " hours " +
+            minutes + " minutes " +
+            seconds + " seconds";
+
+
+        // SAVE EXIT TIME AND DURATION
+
+        let response = await fetch(
+            ATTENDANCE_API + "/" + attendanceId + ".json",
+            {
+
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    Exittime: endTime.toLocaleTimeString(),
+
+                    TimeDifference: duration,
+
+                    RewardPoints: rewardPoints
+
+                })
+
+            }
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error("Unable to save exit time.");
+
+        }
+
+
+        // RESET VARIABLES
+
+        currentAttendanceId = null;
+
+        startTime = null;
+
+        rewardPoints = 0;
+
+        verificationStarted = false;
+
+        autoLogoutStarted = false;
+
+        rewardInProgress = false;
+
+        logoutInProgress = false;
+
+
+        // SHOW COMPLETION MESSAGE
+
+        if (isAutomatic) {
+
+            message.innerText =
+                "3 minutes completed! Attendance automatically stopped. Duration: " + duration;
+
+        } else {
+
+            message.innerText =
+                "Attendance completed! Duration: " + duration;
+
+        }
+
+        message.style.color = "green";
+
+
+        // DISABLE OFF BUTTON
+
+        document.getElementById("offButton").disabled = true;
+
+
+        // RETURN TO STUDENT LOGIN PAGE AFTER 3 SECONDS
+
+        setTimeout(() => {
+
+            document.getElementById("studentname").value = "";
+
+            document.getElementById("studentid").value = "";
+
+            document.getElementById("trainer").value = "";
+
+            document.getElementById("studentMessage").innerText = "";
+
+            document.getElementById("startButton").disabled = false;
+
+            document.getElementById("timer").innerText = "00:00:00";
+
+            showStudentLogin();
+
+        }, 3000);
+
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        message.innerText = error.message;
+
+        message.style.color = "red";
+
+        logoutInProgress = false;
+
+        if (timerInterval === null && currentAttendanceId) {
+            document.getElementById("offButton").disabled = false;
+        }
+
+    }
+
+}
+
+
+// MANAGEMENT LOGIN
+
+function managementLogin() {
+
+    let username =
+        document.getElementById("managementUsername").value;
+
+    let password =
+        document.getElementById("managementPassword").value;
+
+    let message =
+        document.getElementById("managementMessage");
+
+
+    if (
+        username === MANAGEMENT_USERNAME &&
+        password === MANAGEMENT_PASSWORD
+    ) {
+
+        hideAllPages();
+
+        document.getElementById("managementPage").classList.remove("hidden");
+
+        loadAttendance();
+
+    }
+
+    else {
+
+        message.innerText = "Invalid username or password!";
+
+        message.style.color = "red";
+
+    }
+
+}
+
+
+// LOAD ATTENDANCE
+
+async function loadAttendance() {
+
+    let table = document.getElementById("attendanceTable");
+
+    let message = document.getElementById("recordMessage");
+
+    table.innerHTML = "";
+
+    message.innerText = "Loading records...";
+
+    try {
+
+        let response = await fetch(ATTENDANCE_API + ".json");
+
+        if (!response.ok) {
+
+            throw new Error("Unable to load attendance records.");
+
+        }
+
+        let result = await response.json();
+
+
+        attendanceRecords = result
+
+            ? Object.entries(result).map(([key, record]) => ({
+
+                ...record,
+
+                firebaseKey: key
+
+            }))
+
+            : [];
+
+
+        displayRecords(attendanceRecords);
+
+
+        message.innerText =
+            attendanceRecords.length + " attendance record(s) found.";
+
+        message.style.color = "green";
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        message.innerText = error.message;
+
+        message.style.color = "red";
+
+    }
+
+}
+
+
+// DISPLAY ATTENDANCE RECORDS
+
+function displayRecords(records) {
+
+    let table = document.getElementById("attendanceTable");
+
+    table.innerHTML = "";
+
+
+    if (records.length === 0) {
+
+        table.innerHTML =
+            "<tr><td colspan='8'>No attendance records found</td></tr>";
+
+        return;
+
+    }
+
+
+    records.forEach(record => {
+
+        let row = document.createElement("tr");
+
+
+        let values = [
+
+            record.studentname || "",
+
+            record.studentid || "",
+
+            record.trainer || "",
+
+            record.Entrytime || "",
+
+            record.Exittime || "Not yet exited",
+
+            record.TimeDifference || "In progress",
+
+            record.Date || "",
+
+            record.RewardPoints
+                ? "⭐ " + record.RewardPoints + " Points"
+                : "0 Points"
+
+        ];
+
+
+        values.forEach(value => {
+
+            let cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// SEARCH RECORDS
+
+function searchRecords() {
+
+    let searchValue = document
+
+        .getElementById("searchInput")
+
+        .value
+
+        .trim()
+
+        .toLowerCase();
+
+
+    let filteredRecords = attendanceRecords.filter(record =>
+
+        String(record.studentname || "")
+
+            .toLowerCase()
+
+            .includes(searchValue) ||
+
+        String(record.studentid || "")
+
+            .toLowerCase()
+
+            .includes(searchValue)
+
+    );
+
+
+    displayRecords(filteredRecords);
+
+}
+
+</script>
+
+</body>
+</html>
